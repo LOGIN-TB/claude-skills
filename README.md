@@ -64,6 +64,25 @@ Bei manueller Installation lautet der Aufruf `/apple-hig`. Bestehenden Marketpla
 
 → [Skill](skills/apple-hig/SKILL.md) · [Überblick](skills/apple-hig/README.md) · [Installation, Beispiele und Audit-Anleitung](docs/apple-hig-anleitung.md) · [Prüfbericht](docs/apple-hig-pruefbericht.md)
 
+### Gegenprobe für Claude Code (`gegenprobe`)
+
+Vier Skills, mit denen Claude Code die eigene Arbeit prüft, statt nur „fertig“ zu melden. Angeregt durch Addy Osmanis Beitrag [How I use Claude Code to build apps](https://x.com/addyosmani/status/2132737146096353512) und auf deutsche Projekte übertragen.
+
+| Befehl | Wann | Was passiert |
+|---|---|---|
+| `/gegenprobe:zielklar` | vor der Umsetzung | Auftrag mit Ziel aus Anwendersicht, Grenzen, Rückfragepunkten und Akzeptanztests. Ändert nichts. |
+| `/gegenprobe:pruefstand` | einmal je Projekt | prüft, ob Claude das Projekt starten, zurücksetzen und bedienen kann, und entwirft einen projekteigenen `verify`-Skill. Schreibt erst nach Freigabe. |
+| `/gegenprobe:pruefen` | nach „fertig“ | unabhängige Gegenprobe in einem Subagenten ohne Chatverlauf, Soll und Ist je Fall, nur wiederholbare Abweichungen. Ändert nichts. |
+| `/gegenprobe:nachlese` | am Ende der Sitzung | sammelt, wo der Mensch eingreifen musste, und schlägt CLAUDE.md-Zeilen, Tests oder Skills vor. Schreibt erst nach Freigabe. |
+
+Alle vier laufen nur auf ausdrücklichen Aufruf. Dazu gehört eine Übung zum Durchklicken im Browser, ein Angebotsrechner mit eingebautem Fehler und eine zweite Version mit verstecktem Fehler, sowie ein achtseitiges Praxisheft.
+
+```text
+/plugin install gegenprobe --marketplace LOGIN-TB/claude-skills
+```
+
+→ [Übung und Anleitung](uebungen/gegenprobe/README.md) · [Praxisheft (PDF)](uebungen/gegenprobe/claude-code-gegenprobe.pdf) · [Download-Paket (ZIP)](https://github.com/LOGIN-TB/claude-skills/releases/download/gegenprobe-v1.0.0/gegenprobe-uebung.zip)
+
 ### DACH-Marketing-Suite
 
 Dreizehn deutschsprachige Skills für Marketing, Recherche und Redaktion, zugeschnitten auf Deutschland, Österreich und die Schweiz. Was sie von generischen Marketing-Skills unterscheidet, ist die Arbeitshaltung: Aussagen brauchen Belege mit Quelle und Datum, Schätzungen bleiben als Schätzungen kenntlich, personenbezogene Daten werden minimiert, Deutschland gilt bei deutschem Auftrag als sichtbar gekennzeichnete Annahme (Österreich und Schweiz separat), und externe Aktionen wie Versand, Veröffentlichung, Tracking oder Käufe brauchen eine gesonderte Freigabe. Rechtsverweise sind Prüfpunkte, keine Rechtsberatung.
@@ -103,7 +122,10 @@ Danach einzelne Skills installieren:
 ```
 /plugin install vermenschlichen@login-skills
 /plugin install seo-audit@login-skills
+/plugin install gegenprobe@login-skills
 ```
+
+Ab Claude Code 2.1.275 geht beides in einem Schritt, zum Beispiel `/plugin install gegenprobe --marketplace LOGIN-TB/claude-skills`.
 
 Oder die komplette Marketing-Suite als Bündel:
 
@@ -164,6 +186,7 @@ SKILL.md ist ein offenes Format aus Markdown mit YAML-Frontmatter. Agenten ohne 
 ```
 .claude-plugin/marketplace.json   Marketplace-Definition für Claude Code
 skills/<skill-name>/SKILL.md      ein Ordner je Skill, Ordnername = Feld "name"
+uebungen/                         Übungen zum Ausprobieren, zum Beispiel uebungen/gegenprobe
 skills/catalog.json               Herkunft und Art jedes kuratierten Skills
 skills/curation.json              Version, Änderungskategorien und Prüffelder je Skill
 docs/                             Kuratierungsrichtlinie, Terminologie, Quellenregister,
@@ -184,7 +207,7 @@ description: Was der Skill tut und wann er verwendet werden soll.
 
 ## Herkunft und Kuratierung
 
-`vermenschlichen`, `zustellbarkeit` und `apple-hig` sind Eigenentwicklungen. Apple HIG nutzt Apples Dokumentation als fachliche Quelle; die Apple-Originalmaterialien sind nicht MIT-lizenziert durch dieses Repository. Die dreizehn Marketing-Skills sind kuratierte deutsche Fassungen eines MIT-lizenzierten Ausgangsprojekts; sie sind weder wörtliche Übersetzungen noch offizielle Ausgaben davon.
+`vermenschlichen`, `zustellbarkeit`, `apple-hig` und die vier Skills des Plugins `gegenprobe` sind Eigenentwicklungen. `gegenprobe` überträgt Ideen aus einem Beitrag von Addy Osmani in eigene deutsche Anleitungen; es enthält keine übernommenen Texte und ist keine Veröffentlichung von Anthropic oder Addy Osmani. Apple HIG nutzt Apples Dokumentation als fachliche Quelle; die Apple-Originalmaterialien sind nicht MIT-lizenziert durch dieses Repository. Die dreizehn Marketing-Skills sind kuratierte deutsche Fassungen eines MIT-lizenzierten Ausgangsprojekts; sie sind weder wörtliche Übersetzungen noch offizielle Ausgaben davon.
 
 - [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) — Herkunft, geprüfter Commit, Lizenztexte
 - [docs/KURATIERUNGSRICHTLINIE.md](docs/KURATIERUNGSRICHTLINIE.md) — Maßstab für die Bearbeitungen
