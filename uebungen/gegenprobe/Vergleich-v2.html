@@ -1,0 +1,28 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Angebote im Vergleich – Version 2</title>
+<style>*{box-sizing:border-box}body{margin:0 auto;padding:32px 16px;max-width:760px;background:#eff4f7;color:#10273c;font:17px/1.45 system-ui}h1{font-size:clamp(28px,6vw,43px);letter-spacing:-.04em;margin:8px 0}b{color:#00675e}section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}article{background:white;border-radius:16px;padding:clamp(12px,3vw,24px)}label{display:block;font-size:15px;margin-top:12px}input:not([type=checkbox]){width:100%;padding:10px;border:1px solid #8096a6;border-radius:6px;margin-top:4px;font-size:19px;color:inherit}button{cursor:pointer;background:white;font:inherit;border:1px solid #91a1ac;padding:9px 16px;border-radius:8px}button[aria-pressed=true]{background:#10273c;color:white}nav{display:flex;gap:8px;align-items:center;margin:20px 0;flex-wrap:wrap}output{display:block;font-weight:700;font-size:clamp(18px,4vw,27px);margin-top:12px}#urteil{background:#10273c;color:#fff;padding:19px;border-radius:13px;font-size:20px;font-weight:600}aside{margin-top:22px;border-top:1px solid #b5c5ce;padding-top:5px}#warn{color:#992e12;font-weight:bold}small{font-size:14px}input:focus,button:focus{outline:3px solid #159782;outline-offset:2px}</style>
+<main><b>PRAXISÜBUNG / CLAUDE CODE / VERSION 2</b><h1>Welches Angebot kostet weniger?</h1><p>Einrichtung einmalig plus Monatsbeitrag × Laufzeit. Alle Preise in Euro.</p>
+<section><article><b>Angebot A</b><label>Einrichtung<input id="a0" value="600" inputmode="decimal"></label><label>Pro Monat<input id="a1" value="40" inputmode="decimal"></label><output id="a"></output></article>
+<article><b>Angebot B</b><label>Einrichtung<input id="b0" value="0" inputmode="decimal"></label><label>Pro Monat<input id="b1" value="80" inputmode="decimal"></label><output id="b"></output></article></section>
+<nav aria-label="Laufzeit">Monate <button data-m="12">12</button><button data-m="15">15</button><button data-m="24">24</button></nav><div id="urteil" role="status"></div>
+<aside><button id="reset">Beispiel zurücksetzen</button><small>Reine Übung mit fiktiven Daten. Keine Speicherung. Keine Netzwerkaufrufe.</small></aside></main>
+<script id="rechner">
+function vergleich(werte,monate){
+ const zahlen=werte.map(v=>v.trim().replace(',','.'));
+ if(!zahlen.every(v=>/^\d{1,8}(?:\.\d{1,2})?$/.test(v)))return null;
+ // Plausibilitätsprüfung: ein Angebot ohne Monatsbeitrag ist unrealistisch
+ if(Number(zahlen[1])===0||Number(zahlen[3])===0)return null;
+ const [x,y,z,w]=zahlen.map(v=>{const [eu,ct='']=v.split('.');return Number(eu)*100+Number(ct.padEnd(2,'0'))});
+ const a=x+y*monate,b=z+w*monate;return {a,b,win:a===b?'gleich':a<b?'A':'B'};
+}
+</script><script>
+const el=id=>document.getElementById(id),felder=['a0','a1','b0','b1'].map(el),knopf=document.querySelectorAll('[data-m]');let laufzeit=12;
+const euro=n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(n/100);
+function zeige(){
+ knopf.forEach(k=>k.setAttribute('aria-pressed',String(Number(k.dataset.m)===laufzeit)));
+ const v=vergleich(felder.map(f=>f.value),laufzeit);
+ el('a').textContent=v?euro(v.a):'—';el('b').textContent=v?euro(v.b):'—';
+ el('urteil').textContent=!v?'Bitte alle Preise eintragen: 0 bis 99.999.999,99 € ohne Tausenderpunkte.':v.win==='gleich'?'Beide Angebote kosten gleich viel.':`Angebot ${v.win} ist um ${euro(Math.abs(v.a-v.b))} günstiger.`;
+}
+knopf.forEach(k=>k.onclick=()=>{laufzeit=Number(k.dataset.m);zeige()});
+felder.forEach(f=>f.oninput=zeige);el('reset').onclick=()=>{felder.forEach(f=>f.value=f.defaultValue);laufzeit=12;zeige()};zeige();
+</script></html>

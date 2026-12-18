@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Agent Skills von LOGIN zur freien Nutzung",
-    "version": "2.3.0"
+    "version": "2.4.0"
   },
   "plugins": [
     {
@@ -33,6 +33,18 @@
       "strict": false,
       "skills": [
         "./skills/apple-hig"
+      ]
+    },
+    {
+      "name": "gegenprobe",
+      "description": "Claude Code prüfbar arbeiten lassen: Auftrag mit Sollwerten (zielklar), Projekt bedienbar machen (pruefstand), unabhängige Gegenprobe in frischem Kontext (pruefen) und Lernschleife nach der Sitzung (nachlese). Angeregt durch Addy Osmanis Arbeitsweise.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/zielklar",
+        "./skills/pruefstand",
+        "./skills/pruefen",
+        "./skills/nachlese"
       ]
     },
     {

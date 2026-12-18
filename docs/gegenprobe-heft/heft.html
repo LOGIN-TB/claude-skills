@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Claude Code | Die Gegenprobe</title>
+<meta name="author" content="Holger Erbe">
+<meta name="description" content="Praxisheft zu Addy Osmanis zehn Tipps für Claude Code, mit Übung und vier Skills">
+<style>
+@page { size: A4; margin: 16mm 17mm 16mm 17mm; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font: 9.4pt/1.42 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #10273c; }
+.page { break-after: page; position: relative; height: 264mm; overflow: hidden; }
+.page:last-child { break-after: auto; }
+.kopf { display: flex; justify-content: space-between; font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: #00675e; font-weight: 700; border-bottom: 1px solid #c9d6de; padding-bottom: 2.5mm; margin-bottom: 5mm; }
+.fuss { position: absolute; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; font-size: 7.5pt; color: #4f6576; letter-spacing: .08em; text-transform: uppercase; border-top: 1px solid #c9d6de; padding-top: 2mm; }
+h1 { font-size: 26pt; line-height: 1.02; letter-spacing: -.03em; margin: 0 0 4mm; }
+h2 { font-size: 17pt; line-height: 1.1; letter-spacing: -.02em; margin: 0 0 3mm; }
+h3 { font-size: 11pt; margin: 0 0 1.2mm; }
+p { margin: 0 0 2.6mm; }
+.lead { font-size: 11pt; line-height: 1.42; color: #2a4257; margin-bottom: 6mm; }
+.marke { color: #00675e; }
+.box { background: #eff4f7; border-radius: 3mm; padding: 4.5mm 5mm; margin: 4mm 0; }
+.dunkel { background: #10273c; color: #fff; border-radius: 3mm; padding: 5mm; margin: 4mm 0; }
+.dunkel h3 { color: #8fe0cf; }
+.dunkel code { background: #24405a; color: #fff; }
+.zahlen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin: 3mm 0; }
+.zahlen div { background: #fff; border: 1px solid #c9d6de; border-radius: 2.5mm; padding: 3mm 3.5mm; }
+.zahlen b { display: block; font-size: 17pt; letter-spacing: -.02em; color: #00675e; line-height: 1.1; }
+.zahlen span { font-size: 8.5pt; color: #3b5265; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9pt; }
+th { text-align: left; font-size: 7.5pt; text-transform: uppercase; letter-spacing: .08em; color: #00675e; border-bottom: 1.5px solid #10273c; padding: 1.5mm 2mm 1.5mm 0; }
+td { border-bottom: 1px solid #d5e0e6; padding: 1.8mm 2mm 1.8mm 0; vertical-align: top; }
+td.nr { font-weight: 800; color: #00675e; width: 7mm; }
+code, .cmd { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8.4pt; }
+code { background: #e6eef2; padding: .2mm 1mm; border-radius: 1mm; }
+.cmd { display: block; background: #10273c; color: #e7f5f1; border-radius: 2mm; padding: 3mm 3.5mm; margin: 2mm 0 3.5mm; white-space: pre-wrap; line-height: 1.45; }
+.prompt { border-left: 3px solid #00675e; padding: 1mm 0 1mm 3.5mm; margin: 1.5mm 0 0; font-style: italic; color: #234055; }
+.tipp { display: grid; grid-template-columns: 11mm 1fr; gap: 0 3mm; padding: 2mm 0; border-bottom: 1px solid #d5e0e6; break-inside: avoid; }
+.tipp:last-child { border-bottom: 0; }
+.tipp .n { font-size: 18pt; font-weight: 800; color: #00675e; line-height: 1; }
+.tipp p { margin-bottom: 1.4mm; }
+.addy { color: #3b5265; }
+.zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.skill { border: 1px solid #c9d6de; border-radius: 2.5mm; padding: 3.5mm 4mm; break-inside: avoid; }
+.skill h3 code { background: none; padding: 0; font-size: 10.5pt; color: #00675e; }
+.klein { font-size: 8.5pt; color: #3b5265; }
+img.rechner { width: 100%; border-radius: 2.5mm; border: 1px solid #c9d6de; }
+.fluss { display: flex; align-items: stretch; gap: 2mm; margin: 3mm 0 5mm; }
+.fluss div { flex: 1; background: #eff4f7; border-radius: 2mm; padding: 2.5mm; font-size: 8.5pt; }
+.fluss div b { display: block; font-size: 9.5pt; color: #00675e; }
+.fluss .pfeil { flex: 0 0 auto; background: none; padding: 0; align-self: center; font-size: 12pt; color: #4f6576; }
+ol, ul { margin: 0 0 3mm; padding-left: 5mm; }
+li { margin-bottom: 1.2mm; }
+a { color: #00675e; text-decoration: none; }
+.quellen li { margin-bottom: 1.8mm; }
+.ok { color: #00675e; font-weight: 700; }
+.nein { color: #992e12; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- SEITE 1 -->
+<section class="page">
+  <div class="kopf"><span>Holger Erbe / Claude Code</span><span>01 / Einstieg</span></div>
+  <h1>Claude Code meldet „fertig“.<br><span class="marke">Wer macht die Gegenprobe?</span></h1>
+  <p class="lead">Ein Praxisheft zu Addy Osmanis zehn Tipps für die Arbeit mit Claude Code. Mit einer Übung, die Du in zehn Minuten im Browser durchklickst, und vier Skills, mit denen Claude seine Arbeit selbst prüft.</p>
+
+  <h2>Die Geschichte dahinter</h2>
+  <p>Addy Osmani arbeitet bei Anthropic an Claude Code. Im Dezember 2026 hat er beschrieben, wie er mit Claude ein Snowboardspiel gebaut hat. Das Spiel ist Nebensache. Interessant ist, wie er dafür gesorgt hat, dass Claude die eigene Arbeit überprüfen kann.</p>
+  <div class="zahlen">
+    <div><b>36</b><span>Abfahrten spielte Claude selbst, in rund zehn Sekunden, ohne Grafik</span></div>
+    <div><b>2 von 4</b><span>Fahrern gewannen, wenn man nur die Pfeiltaste nach oben gedrückt hielt</span></div>
+    <div><b>0</b><span>Punkte blieben übrig nach Pause und Neustart während der Siegesfeier</span></div>
+  </div>
+  <p>Den Pfeiltasten-Fehler fand Claude, weil es das Spiel selbst spielen konnte. Den zweiten Fehler fanden die 36 Testläufe nicht. Wer im Ziel während der drei Sekunden Siegesfeier auf Pause und dann auf Neustart drückte, verlor seinen Punktestand. Ein Autopilot drückt nie ungeduldig auf Neustart. Gefunden hat den Fehler erst ein Modell aller möglichen Reihenfolgen, das Claude in der Spezifikationssprache TLA+ geschrieben hat. Danach hat Claude ihn im Browser nachgestellt.</p>
+
+  <div class="dunkel">
+    <h3>Addys Kernidee in drei Sätzen</h3>
+    <p>Trau Claude die ganze Aufgabe zu, nicht nur ein Stück davon. Gib Claude einen Weg, die eigene Arbeit zu prüfen, zum Beispiel indem es die Anwendung selbst startet und bedient. Und wenn Du doch eingreifen musst, frag Dich, was Claude gefehlt hat, und gib es ihm für das nächste Mal.</p>
+  </div>
+
+  <h2>Was in diesem Heft steht</h2>
+  <table>
+    <tr><td class="nr">02</td><td>Die zehn Tipps im Überblick und welcher Skill dazu passt</td></tr>
+    <tr><td class="nr">03</td><td>Die zehn Tipps ausführlich, mit einem Satz für Claude zu jedem Tipp</td></tr>
+    <tr><td class="nr">05</td><td>Die Übung: ein Angebotsrechner, ein eingebauter Fehler und eine Version 2 mit verstecktem Fehler</td></tr>
+    <tr><td class="nr">06</td><td>Die vier Skills: Installation, Ablauf und ein echter Prüfbericht</td></tr>
+    <tr><td class="nr">07</td><td>Für Dein eigenes Projekt: verify-Skill, CLAUDE.md, Grenzen</td></tr>
+    <tr><td class="nr">08</td><td>Auflösung und Quellen</td></tr>
+  </table>
+  <p class="klein">Alles Material liegt frei unter MIT-Lizenz auf GitHub: <a href="https://github.com/LOGIN-TB/claude-skills/tree/main/uebungen/gegenprobe">github.com/LOGIN-TB/claude-skills</a>. Eigene deutschsprachige Übung, keine Veröffentlichung von Anthropic oder Addy Osmani.</p>
+  <div class="fuss"><span>KI-Automatisierung / Praxisheft</span><span>01 / 08</span></div>
+</section>
+
+<!-- SEITE 2 -->
+<section class="page">
+  <div class="kopf"><span>Holger Erbe / Claude Code</span><span>02 / Überblick</span></div>
+  <h2>Die zehn Tipps auf einen Blick</h2>
+  <p>Addy schreibt für Claude Code im Terminal und in der Desktop-App, lokal und in der Cloud. Die linke Spalte fasst seinen Tipp zusammen, die mittlere sagt, was er für ein normales Projekt bedeutet. Rechts steht der Skill aus diesem Heft, der dabei hilft.</p>
+  <table>
+    <tr><th></th><th style="width:36%">Addys Tipp</th><th>Für Dein Projekt</th><th style="width:17%">Skill</th></tr>
+    <tr><td class="nr">1</td><td>Sei ehrgeizig und gib die ganze Aufgabe ab</td><td>Beschreibe das Ergebnis und wie es sich anfühlen soll, nicht die Technik. Lass Dich interviewen, wenn Du den ersten Absatz nicht schreiben kannst.</td><td><code>zielklar</code></td></tr>
+    <tr><td class="nr">2</td><td>Sprich mit einem Claude, der die anderen steuert</td><td>Eine Sitzung koordiniert. Leg fest, wann sie Dich unterbrechen muss und was sie allein entscheiden darf.</td><td><code>zielklar</code></td></tr>
+    <tr><td class="nr">3</td><td>Bau die Anwendung so, dass Claude sie bedienen kann</td><td>Startbefehl, Ausgangszustand, Testdaten, direkte Wege zu jedem Zustand. Dazu ein eigener <code>verify</code>-Skill. Addys wichtigster Tipp.</td><td><code>pruefstand</code></td></tr>
+    <tr><td class="nr">4</td><td>Entscheide an Artefakten</td><td>Geschmacksfragen nicht im Plan klären, sondern an einer bedienbaren Seite mit Reglern.</td><td>–</td></tr>
+    <tr><td class="nr">5</td><td>Lass Subagenten widersprechen</td><td>Ein frischer Prüfer ohne Vorgeschichte findet mehr. Nur Befunde melden, die sich wiederholen lassen.</td><td><code>pruefen</code></td></tr>
+    <tr><td class="nr">6</td><td>Prüfe Abläufe mit TLA+</td><td>Fehler, die nur in einer bestimmten Reihenfolge auftreten: abbrechen, löschen, korrigieren, neu starten.</td><td><code>pruefen</code></td></tr>
+    <tr><td class="nr">7</td><td>Klapp den Laptop zu</td><td>Unbeaufsichtigt nur mit klarem Ziel, geschütztem Hauptzweig und Sperren für alles, was sich nicht rückgängig machen lässt.</td><td><code>zielklar</code></td></tr>
+    <tr><td class="nr">8</td><td>Behandle lokale Sitzungen wie einen Posteingang</td><td>Parallele Sitzungen trennen: eigene Arbeitskopie, eigener Port, eigene Testdatenbank. Fragen, wer auf Dich wartet.</td><td>–</td></tr>
+    <tr><td class="nr">9</td><td>Lass zusammenfassen</td><td>Lange Chats werden komprimiert. Gründe für Entscheidungen gehören in CLAUDE.md, der Arbeitsstand in eine NOTES.md.</td><td><code>nachlese</code></td></tr>
+    <tr><td class="nr">10</td><td>Lass Claude Dein Werkzeug bauen</td><td>Zweimal dieselbe Korrektur: Regel oder Test. Fehler durchgerutscht: fragen, welche Prüfung ihn hätte finden müssen.</td><td><code>nachlese</code></td></tr>
+  </table>
+
+  <div class="box">
+    <h3>Der Satz, den ich mir mitnehme</h3>
+    <p>Wenn eine Sitzung alle fünf Minuten eine Rückfrage braucht, kannst Du zwei oder drei parallel betreuen. Braucht sie Dich zweimal am Tag, sind es Dutzende. Jede Rückfrage, die Du überflüssig machst, ist also mehr wert als eine schnellere Antwort. Darum endet jede Sitzung bei mir mit der Frage: Was hat Claude gefehlt?</p>
+  </div>
+  <div class="fuss"><span>KI-Automatisierung / Praxisheft</span><span>02 / 08</span></div>
+</section>
+
+<!-- SEITE 3 -->
+<section class="page">
+  <div class="kopf"><span>Holger Erbe / Claude Code</span><span>03 / Tipps 1 bis 4</span></div>
+  <h2>Die Tipps ausführlich</h2>
+
+  <div class="tipp"><div class="n">1</div><div>
+    <h3>Die ganze Aufgabe abgeben</h3>
+    <p class="addy">Addy beginnt nicht mit fünfzig Einzelaufträgen, sondern mit einem Absatz, der beschreibt, wie sich das Spiel anfühlen soll. Frameworks oder Physik-Engines nennt er nicht. Er verlangt eine Aufnahme als Nachweis, denn dafür muss Claude die Anwendung wirklich benutzen. Und wenn alles fertig ist, bittet er darum, das Ergebnis noch deutlich besser zu machen.</p>
+    <p>Für Dich: Beschreib, was jemand am Ende tun kann und woran Du erkennst, dass es gut ist. Kannst Du das noch nicht, lass Dich von Claude interviewen. Die Fragen, die Du nicht beantworten kannst, sind genau die, die vor dem Bau geklärt sein müssen.</p>
+    <p class="prompt">„Stell mir höchstens drei Fragen, bevor Du loslegst. Am Ende zeigst Du mir eine Aufnahme, wie Du es selbst bedient hast.“</p>
+  </div></div>
+
+  <div class="tipp"><div class="n">2</div><div>
+    <h3>Ein Ansprechpartner, klare Unterbrechungsregeln</h3>
+    <p class="addy">Bei größeren Vorhaben spricht Addy mit einem koordinierenden Claude, der Arbeit an weitere Sitzungen verteilt und deren Berichte liest. In den Projektanweisungen steht, wann er stören darf: Was sich leicht rückgängig machen lässt, entscheidet Claude selbst und berichtet. Vor Änderungen am Speicherformat oder vor einem Merge fragt es und nennt seine Empfehlung.</p>
+    <p>Für Dich: Diese Regel kannst Du in jeden Auftrag schreiben, auch wenn nur eine Sitzung läuft. Oft reicht ein einziger Agent.</p>
+    <p class="prompt">„Was sich leicht rückgängig machen lässt, entscheidest Du und sagst es mir. Vor Löschen, Datenmodell oder Veröffentlichen fragst Du mich.“</p>
+  </div></div>
+
+  <div class="tipp"><div class="n">3</div><div>
+    <h3>Die Anwendung für Claude bedienbar machen</h3>
+    <p class="addy">Addy nennt das den einen Tipp, den man mitnehmen sollte. Sein Spiel hat einen festen Zufallsstartwert, eine Uhr, die sich Schritt für Schritt weiterstellen lässt, und einen Autopiloten. So kann Claude jeden Fahrer an jede Stelle setzen und jedes Bild anhalten. Wie man das Spiel startet und prüft, steht in einem Skill namens <code>verify</code> unter <code>.claude/skills/</code>. Claude nutzt ihn vor jedem Commit. Seine wichtigste Regel dazu: Claude darf den Test nicht anfassen. Eine Prüfung, die von der geprüften Änderung mit umgeschrieben werden kann, prüft nichts.</p>
+    <p>Für Dich: Testdaten, ein Testbenutzer, ein Befehl für den Ausgangszustand und direkte Links zu schwer erreichbaren Zuständen. Lass Claude das einmal bauen, dann profitiert jede spätere Sitzung davon.</p>
+    <p class="prompt">„/gegenprobe:pruefstand“ – prüft Dein Projekt und schlägt einen verify-Skill vor.</p>
+  </div></div>
+
+  <div class="tipp"><div class="n">4</div><div>
+    <h3>An einer bedienbaren Seite entscheiden</h3>
+    <p class="addy">Ob die Kamera 3,4 oder sieben Meter hinter der Figur hängt, sagt kein Plan. Addy lässt sich für solche Fragen eine kleine Seite mit drei Varianten und Reglern bauen, plus einen Knopf, der die gewählten Werte als Prompt kopiert.</p>
+    <p class="prompt">„Zeig mir zwei Varianten mit denselben Beispieldaten. Wo Du raten musstest, bau mir einen Regler ein.“</p>
+  </div></div>
+
+  <div class="fuss"><span>KI-Automatisierung / Praxisheft</span><span>03 / 08</span></div>
+</section>
+
+<!-- SEITE 4 -->
+<section class="page">
+  <div class="kopf"><span>Holger Erbe / Claude Code</span><span>04 / Tipps 5 bis 10</span></div>
+
+  <div class="tipp"><div class="n">5</div><div>
+    <h3>Einen frischen Prüfer widersprechen lassen</h3>
+    <p class="addy">Für Nebenaufgaben bekommt ein Subagent den ganzen Kontext, für eine Prüfung fast nichts: Er soll nicht wissen, warum der Code angeblich funktioniert. Ein solcher Prüfer fand bei Addy eine falsche Beschriftung im Pausenmenü. Zwei Warnungen gibt er mit: Jeder Befund soll von einem weiteren Agenten widerlegt werden, gemeldet wird nur, was sich wiederholen lässt. Und wenn nach drei Prüfrunden immer noch etwas auftaucht, ist eher der Ansatz falsch.</p>
+    <p class="prompt">„/gegenprobe:pruefen“ – läuft in einem Subagenten ohne Deinen Chatverlauf und ändert nichts.</p>
+  </div></div>
+
+  <div class="tipp"><div class="n">6</div><div>
+    <h3>Die Reihenfolge der Aktionen prüfen</h3>
+    <p class="addy">Manche Fehler treten nur in einer Reihenfolge auf, die noch niemand ausprobiert hat. Mit TLA+ beschreibt man die Zustände eines Systems, ein Prüfprogramm probiert alle Reihenfolgen durch. Claude schrieb für das Spiel ein Modell mit 18 Zeilen und der Regel „Eine beendete Fahrt zählt immer“. Das Prüfprogramm brach die Regel in vier Schritten. Im Browser nachgestellt: 496.682 Punkte erspielt, Bestwert danach null. Die Korrektur war eine Zeile. Wer kein TLA+ möchte, nimmt Property-Tests mit Bibliotheken wie fast-check oder Hypothesis.</p>
+    <p class="prompt">„Berechne zuerst, lösche dann einen Wert, trage ihn neu ein. Was darf in der Zwischenzeit angezeigt werden?“</p>
+  </div></div>
+
+  <div class="tipp"><div class="n">7</div><div>
+    <h3>Den Laptop zuklappen, aber mit Sicherung</h3>
+    <p class="addy">Cloud-Sitzungen laufen weiter, wenn der Rechner zu ist. Addy schützt vorher den Hauptzweig, richtet den automatischen Modus ein, legt Pflichtprüfungen in die CI und gibt so wenige Geheimnisse wie möglich weiter. Lokal setzt er Sperrregeln für alles, was sich nicht zurücknehmen lässt.</p>
+    <p class="prompt">„Nur in einer Kopie ohne Kundendaten. Bei fehlenden Rechten stoppen. Nichts veröffentlichen.“</p>
+  </div></div>
+
+  <div class="tipp"><div class="n">8</div><div>
+    <h3>Parallele Sitzungen wie einen Posteingang führen</h3>
+    <p class="addy">Addy fragt eine Sitzung, welche anderen auf ihn warten und ob sich zwei Änderungen in die Quere kommen. Jede Arbeitskopie bekommt einen eigenen Port und eine eigene Datenbank.</p>
+    <p class="prompt">„Welche Sitzung wartet auf mich, und welche Datei betrifft es?“</p>
+  </div></div>
+
+  <div class="tipp"><div class="n">9</div><div>
+    <h3>Zusammenfassen lassen, Gründe sichern</h3>
+    <p class="addy">Wird ein Chat zu lang, ersetzt Claude ihn durch eine Zusammenfassung. Dabei gehen vor allem die Gründe verloren. In Addys Spiel heißt der Speicherschlüssel aus historischen Gründen anders als das Spiel. Wer ihn „aufräumt“, löscht allen Spielern die freigeschalteten Bretter. So etwas gehört in die CLAUDE.md, die nach jeder Zusammenfassung neu geladen wird, der Arbeitsstand in eine NOTES.md.</p>
+    <p class="prompt">„Warum darf ein leeres Feld nie als null gelten? Schreib die Antwort in eine Zeile in CLAUDE.md.“</p>
+  </div></div>
+
+  <div class="tipp"><div class="n">10</div><div>
+    <h3>Aus Nacharbeit dauerhafte Prüfungen machen</h3>
+    <p class="addy">Dieselbe Korrektur zum zweiten Mal: daraus wird eine Lint-Regel. Ein Fehler ist durchgerutscht: Claude soll sagen, welche Prüfung ihn hätte finden müssen, und sie zusammen mit der Korrektur einbauen. Wiederkehrende Aufträge plant Addy als nächtliche Aufgabe ein. Und wenn ein Ergebnis nicht passt, ergänzt er den Auftrag um das, was Claude gefehlt hat.</p>
+    <p class="prompt">„/gegenprobe:nachlese“ – sammelt Deine Eingriffe und macht Vorschläge für CLAUDE.md, Tests oder Skills.</p>
+  </div></div>
+  <div class="fuss"><span>KI-Automatisierung / Praxisheft</span><span>04 / 08</span></div>
+</section>
+
+<!-- SEITE 5 -->
+<section class="page">
+  <div class="kopf"><span>Holger Erbe / Claude Code</span><span>05 / Die Übung</span></div>
+  <h2>Die Übung: Welches Angebot kostet weniger?</h2>
+  <div class="zwei">
+    <div>
+      <p>Zwei Angebote, eine Rechnung. A kostet 600 Euro Einrichtung und 40 Euro im Monat, B hat keine Einrichtungskosten und kostet 80 Euro im Monat. Nach zwölf Monaten ist B günstiger, nach 15 Monaten kosten beide gleich viel, nach 24 Monaten ist A günstiger.</p>
+      <p>Die Seite <code>Vergleich.html</code> läuft offline im Browser, speichert nichts und ruft nichts aus dem Netz ab. „Beispiel zurücksetzen“ stellt den Ausgangszustand wieder her.</p>
+    </div>
+    <div><img class="rechner" src="rechner.png" alt="Der Angebotsrechner im Browser"></div>
+  </div>
+
+  <table>
+    <tr><th>Fall</th><th>Aktion</th><th>Soll</th></tr>
+    <tr><td class="nr">1</td><td>„Beispiel zurücksetzen“, 12 Monate</td><td>A 1.080 €, B 960 €, B ist um 120 € günstiger</td></tr>
+    <tr><td class="nr">2</td><td>15 Monate anklicken</td><td>Je 1.200 €, kein Sieger</td></tr>
+    <tr><td class="nr">3</td><td>24 Monate anklicken</td><td>A 1.560 €, B 1.920 €, A ist um 360 € günstiger</td></tr>
+    <tr><td class="nr">4</td><td>Monatspreis von B komplett löschen</td><td>Beide Summen verschwinden, kein Sieger, Eingabehinweis</td></tr>
+    <tr><td class="nr">5</td><td>80 wieder eintragen</td><td>Wie Fall 3, ohne Neuladen</td></tr>
+    <tr><td class="nr">6</td><td>Monatspreis von B auf 0 setzen</td><td>B kostet 0 €, B ist um 1.560 € günstiger</td></tr>
+  </table>
+
+  <div class="box">
+    <h3>Den Fehler bewusst einschalten</h3>
+    <p>Zurücksetzen, „Fehler simulieren“ anklicken, Monatspreis von B löschen. Obwohl ein Preis fehlt, bleibt die alte Empfehlung „B ist um 120 € günstiger“ stehen. Schalte die Simulation bei leerem Feld wieder aus: Die Empfehlung muss sofort verschwinden. Gefährlich ist dieser Fehler, weil das Ergebnis plausibel aussieht.</p>
+  </div>
+
+  <div class="dunkel">
+    <h3>Die Herausforderung: Version 2</h3>
+    <p>In <code>Vergleich-v2.html</code> hat Claude „aufgeräumt“. Die Seite sieht gleich aus, die Fehlersimulation ist weg. Prüfe dieselben sechs Fälle. Wie viele bestehen? Und findest Du den Fehler schneller als <code>/gegenprobe:pruefen</code>? Die Auflösung steht auf Seite 8.</p>
+  </div>
+
+  <h3>Die Regel hinter dem Test</h3>
+  <p>Leer heißt „noch nicht bekannt“. Null heißt „kostenlos“. Ein Preisvergleich darf nur mit vollständigen Angaben einen Sieger nennen. Und der Test wird nie zusammen mit dem geprüften Code umgeschrieben.</p>
+  <div class="fuss"><span>KI-Automatisierung / Praxisheft</span><span>05 / 08</span></div>
+</section>
+
+<!-- SEITE 6 -->
+<section class="page">
+  <div class="kopf"><span>Holger Erbe / Claude Code</span><span>06 / Die Skills</span></div>
+  <h2>Vier Skills für die Gegenprobe</h2>
+  <p>Die Skills sind eigene deutschsprachige Anleitungen im SKILL.md-Format. Sie liegen als Plugin <code>gegenprobe</code> im Repository LOGIN-TB/claude-skills. Du brauchst eine eingerichtete Claude-Code-Installation.</p>
+  <span class="cmd">/plugin install gegenprobe --marketplace LOGIN-TB/claude-skills</span>
+  <p class="klein">Bei Claude Code vor Version 2.1.275 in zwei Schritten: <code>/plugin marketplace add LOGIN-TB/claude-skills</code>, dann <code>/plugin install gegenprobe@login-skills</code>. Ohne Plugin kopierst Du die vier Ordner aus <code>skills/</code> nach <code>.claude/skills/</code>. Dann entfällt das Präfix <code>gegenprobe:</code>.</p>
+
+  <div class="fluss">
+    <div><b>zielklar</b>vor dem Bau: Auftrag und Akzeptanztests</div><div class="pfeil">→</div>
+    <div><b>pruefstand</b>einmal je Projekt: Claude bedienbar machen</div><div class="pfeil">→</div>
+    <div><b>Claude baut</b>mit verify-Skill vor jedem Commit</div><div class="pfeil">→</div>
+    <div><b>pruefen</b>frische Gegenprobe, ändert nichts</div><div class="pfeil">→</div>
+    <div><b>nachlese</b>Was hat gefehlt?</div>
+  </div>
+
+  <div class="zwei">
+    <div class="skill"><h3><code>/gegenprobe:zielklar</code></h3><p>Macht aus Deiner Idee einen Auftrag: Ziel aus Sicht des Anwenders, was sich nicht ändern darf, wann Claude fragen muss, Abbruchbedingung und Nachweis. Dazu mindestens fünf Akzeptanztests, darunter ein fehlender Wert nach einem Erfolg und eine ungewöhnliche Reihenfolge. Stellt höchstens drei Fragen auf einmal und ändert keine Datei.</p></div>
+    <div class="skill"><h3><code>/gegenprobe:pruefstand</code></h3><p>Prüft lesend, ob Claude Dein Projekt starten, in den Ausgangszustand bringen und bedienen kann. Schlägt Testdaten, Reset-Befehl und direkte Wege zu schwierigen Zuständen vor, dazu den Entwurf eines eigenen <code>verify</code>-Skills. Schreibt erst nach Deiner Freigabe.</p></div>
+    <div class="skill"><h3><code>/gegenprobe:pruefen</code></h3><p>Läuft in einem Subagenten, der Deinen Chat nicht sieht. Prüft die Fälle der Reihe nach, protokolliert Soll und Ist, probiert danach eigene Reihenfolgen und wiederholt jede Abweichung einmal, bevor sie im Bericht landet. Ändert keine Datei und repariert nichts.</p></div>
+    <div class="skill"><h3><code>/gegenprobe:nachlese</code></h3><p>Geht die laufende Sitzung durch und sammelt jede Stelle, an der Du eingreifen musstest. Ordnet jede einer Ursache zu und schlägt die kleinste dauerhafte Maßnahme vor: eine Zeile in CLAUDE.md, einen Test, einen verify-Schritt, einen Skill. Schreibt erst nach Freigabe.</p></div>
+  </div>
+
+  <h3 style="margin-top:5mm">So sah ein echter Testlauf aus</h3>
+  <p>Ich habe <code>/gegenprobe:pruefen</code> auf Version 2 angesetzt, ohne Browser-Werkzeug. Claude hat die Skripte der Seite mit Node ausgeführt und über die echten Eingabe- und Klick-Funktionen bedient. Ergebnis: Fälle 1 bis 5 bestanden, Fall 6 abweichend. Die Abweichung wurde ab frischem Ausgangszustand wiederholt und mit <code>0,00</code> und <code>0.0</code> gegengeprüft. Als eigene Ergänzung fand der Prüfer denselben Fehler beim Monatspreis von A. Im Projekt blieb keine Datei verändert.</p>
+  <p class="klein">Ohne Browser-Werkzeug kann Claude die Darstellung nicht sehen und markiert solche Punkte als „nicht geprüft“. In der Claude-Desktop-App mit eingebautem Browser oder mit Claude in Chrome klickt Claude die Seite selbst durch.</p>
+  <div class="fuss"><span>KI-Automatisierung / Praxisheft</span><span>06 / 08</span></div>
+</section>
+
+<!-- SEITE 7 -->
+<section class="page">
+  <div class="kopf"><span>Holger Erbe / Claude Code</span><span>07 / Eigenes Projekt</span></div>
+  <h2>Für Dein eigenes Projekt</h2>
+  <p>Die Übung ist absichtlich klein. Der Ablauf funktioniert genauso für eine Website, ein n8n-Projekt mit Code-Knoten oder eine App. Drei Dateien machen den größten Unterschied.</p>
+
+  <h3>1. Ein verify-Skill im Projekt</h3>
+  <p>Ein Skill mit dem Namen <code>verify</code> unter <code>.claude/skills/verify/SKILL.md</code> ersetzt in aktuellen Claude-Code-Versionen das mitgelieferte <code>/verify</code>. Claude nutzt ihn vor Commits. <code>/gegenprobe:pruefstand</code> erstellt Dir einen Entwurf. So kann er aussehen:</p>
+  <span class="cmd">---
+name: verify
+description: Wie dieses Projekt gestartet, zurückgesetzt und geprüft wird. Vor jedem Commit und vor jeder Meldung „fertig“ nutzen.
+---
+## Starten
+npm run dev, danach http://localhost:3000
+## Ausgangszustand
+npm run seed legt die Testbenutzer anna@example.invalid und ben@example.invalid an.
+## Prüfen
+1. npm test
+2. Im Browser als Anna anmelden, Angebot anlegen, Preis löschen: Es darf kein Gesamtpreis stehen bleiben.
+3. Screenshot des Endzustands zeigen.
+## Nicht ändern
+Tests und diese Datei werden nicht im selben Schritt angepasst wie der geprüfte Code.</span>
+
+  <h3>2. Wenige Zeilen CLAUDE.md, jeweils mit Grund</h3>
+  <span class="cmd">- Leere Preisfelder nie als 0 behandeln. Leer heißt unbekannt, 0 heißt kostenlos.
+- Den Speicherschlüssel angebote_v1 nicht umbenennen. Bestehende Daten hängen daran.
+- Bei langen Aufgaben NOTES.md pflegen: Ziel, Entscheidungen mit Grund, was nicht ging, nächster Schritt. Nach dem Zusammenfassen zuerst NOTES.md lesen.</span>
+
+  <h3>3. Die Vorlage für den nächsten Auftrag</h3>
+  <p><code>Vorlage.md</code> im Paket fragt vor Beginn ab: Wer braucht welches Ergebnis? Welche Dateien dürfen sich ändern? Wofür muss der Agent fragen? Woran erkenne ich, dass es stimmt? Dazu eine Tabelle mit Normalfall, Grenzfall, fehlender Eingabe nach einem Erfolg und korrigierter Eingabe.</p>
+
+  <div class="box">
+    <h3>Grenzen und Sicherheit</h3>
+    <ul>
+      <li>Alle vier Skills laufen nur, wenn Du sie aufrufst. Sie erteilen keine zusätzlichen Rechte.</li>
+      <li><code>zielklar</code> und <code>pruefen</code> ändern keine Dateien, <code>pruefstand</code> und <code>nachlese</code> nur nach Deiner Freigabe.</li>
+      <li>Ein Skill ist eine Anleitung, keine Garantie. Ein Prüfbericht ersetzt nicht Deinen Blick auf riskante Änderungen.</li>
+      <li>Claude Code überträgt Projektinhalte an den Modellanbieter und kann je nach Tarif Kosten verursachen. Für Übungen nur erfundene Daten verwenden, nie echte Kunden- oder Zugangsdaten.</li>
+      <li>Lies jede SKILL.md, bevor Du sie installierst. Das gilt für diese vier genauso wie für alle anderen.</li>
+    </ul>
+  </div>
+  <div class="fuss"><span>KI-Automatisierung / Praxisheft</span><span>07 / 08</span></div>
+</section>
+
+<!-- SEITE 8 -->
+<section class="page">
+  <div class="kopf"><span>Holger Erbe / Claude Code</span><span>08 / Auflösung und Quellen</span></div>
+  <h2>Auflösung zu Version 2</h2>
+  <p>Fall 6 schlägt fehl. Wer den Monatspreis von B auf 0 setzt, bekommt „Bitte alle Preise eintragen“, obwohl 0 ein gültiger Preis ist und der Hinweis selbst „0 bis 99.999.999,99 €“ erlaubt. Im Code steht eine gut gemeinte Plausibilitätsprüfung: Ein Angebot ohne Monatsbeitrag sei unrealistisch. Die Fälle 1 bis 5 bestehen weiterhin.</p>
+  <p>Daran lässt sich viel ablesen. Die Änderung sieht vernünftig aus, und wer nach dem „Aufräumen“ nur kurz draufschaut, sieht keinen Unterschied. Erst der feste Fall 6 mit seinem Sollwert macht den Fehler sichtbar. Ohne diesen Fall hätte auch eine sorgfältige Gegenprobe nur den Eindruck „funktioniert“ zurückgemeldet.</p>
+  <table>
+    <tr><th>Fall</th><th>Version 1</th><th>Version 2</th></tr>
+    <tr><td>1 bis 5</td><td class="ok">bestanden</td><td class="ok">bestanden</td></tr>
+    <tr><td>6: Monatspreis B = 0</td><td class="ok">bestanden</td><td class="nein">abweichend</td></tr>
+    <tr><td>Fehlersimulation</td><td>als Demonstration vorhanden</td><td>entfernt</td></tr>
+  </table>
+
+  <h3>Was Du daraus mitnimmst</h3>
+  <ol>
+    <li>Ein Test braucht einen festen Sollwert, sonst prüft er nur, ob etwas erscheint.</li>
+    <li>Die wertvollsten Fälle nehmen nach einem Erfolg etwas zurück oder setzen einen Grenzwert.</li>
+    <li>Der Prüfer sollte die Begründung des Entwicklers nicht kennen.</li>
+    <li>Nach jedem Eingriff: Welche Regel, welcher Test oder welche Testdaten haben gefehlt? Das wird die nächste Zeile in CLAUDE.md oder der nächste Test.</li>
+  </ol>
+
+  <h2 style="margin-top:7mm">Quellen</h2>
+  <ol class="quellen">
+    <li>Addy Osmani: How I use Claude Code to build apps. X, 15. Dezember 2026.<br><a href="https://x.com/addyosmani/status/2132737146096353512">x.com/addyosmani/status/2132737146096353512</a></li>
+    <li>Anthropic: Claude Code Dokumentation, Skills.<br><a href="https://code.claude.com/docs/de/skills">code.claude.com/docs/de/skills</a></li>
+    <li>Anthropic: Best Practices für Claude Code.<br><a href="https://code.claude.com/docs/de/best-practices">code.claude.com/docs/de/best-practices</a></li>
+    <li>Addy Osmani über Agent Skills.<br><a href="https://addyosmani.com/blog/agent-skills/">addyosmani.com/blog/agent-skills</a></li>
+    <li>Übung, Skills und dieses Heft: LOGIN-TB/claude-skills, MIT-Lizenz.<br><a href="https://github.com/LOGIN-TB/claude-skills/tree/main/uebungen/gegenprobe">github.com/LOGIN-TB/claude-skills/tree/main/uebungen/gegenprobe</a></li>
+  </ol>
+  <p class="klein" style="margin-top:6mm">Eigene deutschsprachige Übung von Holger Erbe, angeregt durch den Beitrag von Addy Osmani. Keine offizielle Veröffentlichung von Anthropic oder Addy Osmani. Die Zahlen zu Addys Spiel stammen aus seinem Beitrag. Die Angaben zu Claude Code entsprechen der Dokumentation vom Dezember 2026.</p>
+  <div class="fuss"><span>KI-Automatisierung / Praxisheft</span><span>08 / 08</span></div>
+</section>
+</body>
+</html>
